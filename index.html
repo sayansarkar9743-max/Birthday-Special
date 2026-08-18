@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background: #fdf0f4;
+      color: #2d232e;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      transition: background 0.8s ease, color 0.8s ease;
+    }
+
+    /* Dark Mode Switch Class */
+    body.dark-mode {
+      background: #0d0d1a !important;
+      color: #fff !important;
+    }
+
+    /* Background Soft Blobs */
+    .bg-blob {
+      position: fixed;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      opacity: 0.6;
+      transition: opacity 0.8s ease;
+    }
+    .blob-1 { background: #ffa8ba; top: -50px; left: -50px; }
+    .blob-2 { background: #ffd3b6; bottom: -50px; right: -50px; }
+
+    body.dark-mode .bg-blob {
+      opacity: 0.2;
+    }
+
+    canvas#particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      width: 90%;
+      max-width: 440px;
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .slide {
+      display: none;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .tagline {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #d16b86;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    body.dark-mode .tagline {
+      color: #ff758c;
+    }
+
+    .main-heading {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #3a2232;
+      margin-bottom: 10px;
+    }
+
+    body.dark-mode .main-heading {
+      color: #ffffff;
+      text-shadow: 0 0 15px rgba(255, 117, 140, 0.5);
+    }
+
+    .sub-heading {
+      font-size: 0.9rem;
+      color: #8c6b79;
+      margin-bottom: 30px;
+    }
+
+    body.dark-mode .sub-heading {
+      color: #ffb6c1;
+    }
+
+    .cards-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .card-item {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 14px 18px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      box-shadow: 0 10px 25px -5px rgba(230, 150, 170, 0.15);
+    }
+
+    .card-icon {
+      font-size: 1.2rem;
+      background: #ffe3eb;
+      padding: 8px;
+      border-radius: 10px;
+    }
+
+    .card-text {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #4a3343;
+    }
+
+    .next-btn {
+      background: #ff758c;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255, 117, 140, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .next-btn:active {
+      transform: scale(0.95);
+    }
+
+    .cake-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1.5px dashed #ffa8ba;
+      border-radius: 20px;
+      padding: 25px 20px;
+      box-shadow: 0 10px 25px -5px rgba(230, 150, 170, 0.2);
+    }
+
+    .cake-btn {
+      font-size: 4rem;
+      cursor: pointer;
+      display: inline-block;
+      margin: 15px 0;
+      user-select: none;
+      transition: transform 0.2s;
+    }
+
+    .dark-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <canvas id="particles"></canvas>
+
+  <div class="wrapper">
+    
+    <!-- PAGE 1: Intro Page -->
+    <div class="slide active" id="slide-1">
+      <div class="tagline">HAPPY BIRTHDAY</div>
+      <h1 class="main-heading">It's my favourite person's birthday 🎉</h1>
+      <p class="sub-heading">and I had to make it special ✨</p>
+      <button class="next-btn" onclick="nextSlide(2)">Click to continue 💖</button>
+    </div>
+
+    <!-- PAGE 2: Compliments Page -->
+    <div class="slide" id="slide-2">
+      <div class="tagline">YOU ARE LITERALLY</div>
+      <h1 class="main-heading">The universe's favourite creation ✨</h1>
+      <div class="cards-wrapper">
+        <div class="card-item">
+          <span class="card-icon">⚡</span>
+          <span class="card-text">Your smile literally lights up every room</span>
+        </div>
+        <div class="card-item">
+          <span class="card-icon">🤍</span>
+          <span class="card-text">The way you care about people is unmatched</span>
+        </div>
+        <div class="card-item">
+          <span class="card-icon">✨</span>
+          <span class="card-text">You make ordinary moments feel magical</span>
+        </div>
+        <div class="card-item">
+          <span class="card-icon">🌍</span>
+          <span class="card-text">The world is genuinely better with you in it</span>
+        </div>
+      </div>
+      <button class="next-btn" onclick="nextSlide(3)">Make a wish 🎂</button>
+    </div>
+
+    <!-- PAGE 3: Cake Candle Page -->
+    <div class="slide" id="slide-3">
+      <div class="cake-card">
+        <h1 class="main-heading">Make a wish 🎂</h1>
+        <p class="sub-heading" id="cake-status">Tap anywhere on the cake to blow them out</p>
+        <div class="cake-btn" id="cake" onclick="blowCandle()">🎂</div>
+        <br>
+        <button class="next-btn" id="final-btn" style="display:none;" onclick="nextSlide(4)">See Final Message ✨</button>
+      </div>
+    </div>
+
+    <!-- PAGE 4: Final Wish (Dark Mode Theme) -->
+    <div class="slide" id="slide-4">
+      <div class="dark-card">
+        <div class="tagline">HAPPY HAPPY BIRTHDAY</div>
+        <h1 class="main-heading">Happy Birthday! ❤️</h1>
+        <p class="sub-heading">"May this year bring you everything your heart desires - love, laughter, adventures & all your dreams come true! ✨"</p>
+        <button class="next-btn" onclick="location.reload()">↺ PLAY AGAIN</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <script>
+    let isDarkMode = false;
+
+    function nextSlide(slideNum) {
+      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+      document.getElementById('slide-' + slideNum).classList.add('active');
+
+      // Auto switch to Dark Mode on Slide 4
+      if (slideNum === 4) {
+        document.body.classList.add('dark-mode');
+        isDarkMode = true;
+      } else {
+        document.body.classList.remove('dark-mode');
+        isDarkMode = false;
+      }
+    }
+
+    let candleBlown = false;
+    function blowCandle() {
+      if (!candleBlown) {
+        confetti({
+          particleCount: 120,
+          spread: 80,
+          origin: { y: 0.6 },
+          colors: ['#ff758c', '#ffa8ba', '#ffd3b6']
+        });
+        document.getElementById('cake-status').innerText = "Wish sent to the universe! ✨";
+        document.getElementById('cake').innerText = "🍰";
+        document.getElementById('final-btn').style.display = 'inline-block';
+        candleBlown = true;
+      }
+    }
+
+    // Particle Animation
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particleArray = [];
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 4 + 1;
+        this.speedY = Math.random() * 1 + 0.3;
+        this.opacity = Math.random() * 0.5 + 0.2;
+      }
+      update() {
+        this.y -= this.speedY;
+        if (this.y < 0) {
+          this.y = canvas.height;
+          this.x = Math.random() * canvas.width;
+        }
+      }
+      draw() {
+        ctx.globalAlpha = this.opacity;
+        ctx.fillStyle = isDarkMode ? '#ff758c' : '#ffa8ba';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 50; i++) {
+      particleArray.push(new Particle());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particleArray.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
